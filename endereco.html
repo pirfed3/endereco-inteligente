@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro de Endereço</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #141720;
+      --border:    #252a38;
+      --accent:    #5affe0;
+      --accent2:   #ff6b6b;
+      --text:      #e8eaf0;
+      --muted:     #5c6278;
+      --label:     #9ca3c5;
+      --mono:      'DM Mono', monospace;
+      --sans:      'Syne', sans-serif;
+      --radius:    6px;
+      --transition: 0.18s ease;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background-image:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(90,255,224,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(255,107,107,0.05) 0%, transparent 60%);
+    }
+
+    .wrapper {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    /* ── Header ── */
+    .header {
+      margin-bottom: 2.5rem;
+    }
+
+    .header .tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      border: 1px solid rgba(90,255,224,0.25);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .header .tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: blink 1.4s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .header h1 span {
+      color: var(--accent);
+    }
+
+    .header p {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-family: var(--mono);
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    /* ── Field ── */
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--label);
+      margin-bottom: 0.45rem;
+    }
+
+    .field label .req {
+      color: var(--accent2);
+      font-size: 0.65rem;
+    }
+
+    .field label .opt {
+      color: var(--muted);
+      font-size: 0.65rem;
+    }
+
+    .field input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.7rem 1rem;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .field input::placeholder {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(90,255,224,0.08);
+    }
+
+    .field input.error {
+      border-color: var(--accent2);
+      box-shadow: 0 0 0 3px rgba(255,107,107,0.08);
+    }
+
+    /* ── Row layout ── */
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    /* ── Submit ── */
+    .btn-submit {
+      width: 100%;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: var(--accent);
+      color: #0d0f14;
+      font-family: var(--sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity var(--transition), transform var(--transition);
+    }
+
+    .btn-submit:hover  { opacity: 0.88; transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <div class="header">
+      <span class="tag">feature / endereco</span>
+      <h1>Cadastro de<br /><span>Endereço</span></h1>
+      <p>// preencha os campos abaixo</p>
+    </div>
+
+    <div class="card">
+      <form id="formEndereco" novalidate>
+
+        <div class="field">
+          <label for="cep">CEP <span class="req">* obrigatório</span></label>
+          <input
+            type="text"
+            id="cep"
+            name="cep"
+            placeholder="00000-000"
+            maxlength="9"
+            autocomplete="postal-code"
+          />
+        </div>
+
+        <div class="field">
+          <label for="logradouro">Logradouro <span class="req">* obrigatório</span></label>
+          <input
+            type="text"
+            id="logradouro"
+            name="logradouro"
+            placeholder="Rua, Avenida, Travessa…"
+            autocomplete="street-address"
+          />
+        </div>
+
+        <hr class="divider" />
+
+        <div class="row">
+          <div class="field">
+            <label for="numero">Número <span class="req">* obrigatório</span></label>
+            <input
+              type="text"
+              id="numero"
+              name="numero"
+              placeholder="Ex: 123"
+              inputmode="numeric"
+            />
+          </div>
+
+          <div class="field">
+            <label for="uf">UF <span class="req">* obrigatório</span></label>
+            <input
+              type="text"
+              id="uf"
+              name="uf"
+              placeholder="Ex: SP"
+              maxlength="2"
+              autocomplete="address-level1"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="complemento">Complemento <span class="opt">(opcional)</span></label>
+          <input
+            type="text"
+            id="complemento"
+            name="complemento"
+            placeholder="Apto, bloco, sala…"
+          />
+        </div>
+
+        <button type="submit" class="btn-submit">Cadastrar endereço →</button>
+
+      </form>
+    </div>
+
+    <p class="footer">endereco-inteligente · sprint 01</p>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
